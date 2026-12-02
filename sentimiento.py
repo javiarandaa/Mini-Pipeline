@@ -7,10 +7,14 @@ POLARIDAD = {
     "dolor": -2, "miedo": -1, "pesimo": -2, "aburrido": -1,
 }
 def calcular_puntaje(tokens):
-    return sum(POLARIDAD.get(t, 0) for t in tokens)
+    puntaje = 0
+    for t in tokens:
+        puntaje += POLARIDAD.get(t, 0)
+    return puntaje
 def clasificar_sentimiento(puntaje):
     if puntaje > 0:
         return "positivo"
-    if puntaje < 0:
+    elif puntaje < 0:
         return "negativo"
-    return "neutro"
+    else:
+        return "neutro"

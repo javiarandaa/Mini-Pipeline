@@ -7,10 +7,17 @@ palabras_comunes = {
     "pero", "mas", "si", "no", "ya", "muy", "este", "esta",
 }
 def filtrar_palabras_comunes(tokens):
-    return [t for t in tokens if t not in palabras_comunes]
+    filtrados = []
+    for t in tokens:
+        if t not in palabras_comunes:
+            filtrados.append(t)
+    return filtrados
 def calcular_token(tokens):
-    if not tokens:
+    if len(tokens) == 0:
         return 0
-    return round(len(set(tokens)) / len(tokens), 2)
+    unicas = set(tokens)
+    resultado = len(unicas) / len(tokens)
+    return round(resultado, 2)
 def palabras_mas_frecuentes(tokens, n=5):
-    return Counter(tokens).most_common(n)
+    contador = Counter(tokens)
+    return contador.most_common(n)

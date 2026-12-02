@@ -10,6 +10,7 @@ def generar_reporte(texto):
     tokens = tokenizar(texto)
     limpios = filtrar_palabras_comunes(tokens)
     puntaje = calcular_puntaje(tokens)
+    sentimiento = clasificar_sentimiento(puntaje)
     print("--- REPORTE ---")
     print("Palabras:", contar_palabras(texto))
     print("Oraciones:", contar_oraciones(texto))
@@ -19,4 +20,4 @@ def generar_reporte(texto):
     print("Prom. palabras por oracion:", longitud_promedio_oracion(texto))
     print("TTR:", calcular_token(limpios))
     print("Top 5:", palabras_mas_frecuentes(limpios))
-    print("Sentimiento:", clasificar_sentimiento(puntaje), puntaje)
+    print("Sentimiento:", sentimiento, puntaje)
