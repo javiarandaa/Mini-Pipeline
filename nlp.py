@@ -1,14 +1,14 @@
 from collections import Counter
-STOP_WORDS = {
+palabras_comunes = {
     "el", "la", "los", "las", "un", "una", "unos", "unas",
     "de", "del", "al", "y", "o", "u", "e", "a", "en", "con",
     "por", "para", "que", "se", "su", "sus", "es", "son",
     "lo", "le", "les", "me", "te", "mi", "tu", "como",
     "pero", "mas", "si", "no", "ya", "muy", "este", "esta",
 }
-def filtrar_stop_words(tokens):
-    return [t for t in tokens if t not in STOP_WORDS]
-def calcular_ttr(tokens):
+def filtrar_palabras_comunes(tokens):
+    return [t for t in tokens if t not in palabras_comunes]
+def calcular_token(tokens):
     if not tokens:
         return 0
     return round(len(set(tokens)) / len(tokens), 2)
